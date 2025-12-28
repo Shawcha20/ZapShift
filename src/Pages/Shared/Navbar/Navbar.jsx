@@ -1,13 +1,22 @@
 import React from "react";
 import Logo from "../../../Components/Logo/Logo";
-import { NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
+import useAuth from "../../../Hooks/useAuth";
 
 export default function Navbar() {
+  const {user,SignOutUser}=useAuth();
+  const location=useLocation();
+  console.log(user);
   const links= <>
     <li><NavLink to="">services</NavLink></li>
     <li><NavLink to="">About Us</NavLink></li>
     <li><NavLink to="/coverage">Coverage</NavLink></li>
+    <li><NavLink to="/send-parcel">Send Parcel</NavLink></li>
     </>
+    const handleLogout=()=>{
+
+      SignOutUser();
+    }
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -44,7 +53,8 @@ export default function Navbar() {
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Button</a>
+        {user ? <p className="btn" onClick={handleLogout}>Log out</p>: <Link to='/login' className="btn">Log In</Link>}
+        <Link to='/be-a-rider' className="btn">Be a rider</Link>
       </div>
     </div>
   );
